@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct competition_IPF_GLApp: App {
@@ -13,5 +14,6 @@ struct competition_IPF_GLApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: Athlete.self)
     }
 }

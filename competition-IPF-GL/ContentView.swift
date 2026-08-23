@@ -8,14 +8,22 @@
 import SwiftUI
 
 struct ContentView: View {
+    @AppStorage("appTheme") private var appTheme: AppTheme = .system
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            SingleCalculatorView()
+                .tabItem {
+                    Label("換算", systemImage: "figure.strengthtraining.traditional")
+                }
+
+            ComparisonView()
+                .tabItem {
+                    Label("榜單", systemImage: "list.number")
+                }
         }
-        .padding()
+        .preferredColorScheme(appTheme.colorScheme)
+        .tint(appTheme.overrideTint)
     }
 }
 
