@@ -17,6 +17,11 @@ struct ContentView: View {
                     Label("換算", systemImage: "figure.strengthtraining.traditional")
                 }
 
+            RPECalculatorView()
+                .tabItem {
+                    Label("RPE", systemImage: "gauge.with.dots.needle.67percent")
+                }
+
             ComparisonView()
                 .tabItem {
                     Label("榜單", systemImage: "list.number")

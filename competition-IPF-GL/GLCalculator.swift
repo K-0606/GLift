@@ -50,6 +50,14 @@ enum WeightUnit: String, CaseIterable, Identifiable, Codable {
         case .lb: return kg * Self.lbPerKg
         }
     }
+
+    /// 槓鈴配重的合理增量：kg 以 2.5 為一階，lb 以 5 為一階。
+    var plateIncrement: Double {
+        switch self {
+        case .kg: return 2.5
+        case .lb: return 5
+        }
+    }
 }
 
 /// IPF GL 分數計算。
